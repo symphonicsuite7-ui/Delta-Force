@@ -1,0 +1,17 @@
+# --- IDE / OS ---
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~
+
+# --- Claude Code settings ---
+.claude/
+
+# --- macOS junk from vendor asset packs ---
+__MACOSX/
+
+# --- Large binary source files from vendor assets ---
+*.psd
+*.psb

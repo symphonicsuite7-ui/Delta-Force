@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>撤离行动：马原生存法则</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="gameShell">
+    <canvas id="gameCanvas" width="960" height="540" aria-label="撤离行动：马原生存法则游戏画面"></canvas>
+
+    <section id="hud" aria-live="polite">
+      <div class="panel panel-left">
+        <div class="hud-label">章节</div>
+        <div id="chapterText" class="hud-title">第一章 战前部署</div>
+        <div class="hud-label">任务</div>
+        <div id="taskText" class="hud-copy">听取部署，准备进入战区</div>
+      </div>
+
+      <div class="panel panel-right">
+        <div class="hud-label">队伍状态</div>
+        <div id="teamText" class="hud-copy"></div>
+        <div class="hud-label">资源</div>
+        <div id="resourceText" class="hud-copy"></div>
+      </div>
+
+      <div id="manualHint" class="manual-hint">M 生存手册</div>
+    </section>
+
+    <section id="dialogBox" class="dialog-box">
+      <canvas id="speakerPortrait" width="180" height="220" aria-hidden="true"></canvas>
+      <div class="dialog-content">
+        <div id="speakerName" class="speaker">系统</div>
+        <div id="dialogText">按 E 推进部署。</div>
+      </div>
+    </section>
+
+    <section id="choiceBox" class="choice-box hidden"></section>
+
+    <section id="manualPanel" class="manual-panel hidden">
+      <div class="manual-head">
+        <div>
+          <div class="hud-label">自动解锁</div>
+          <h1>马原生存手册</h1>
+        </div>
+        <button id="closeManual" type="button">关闭</button>
+      </div>
+      <div id="manualEntries" class="manual-entries"></div>
+    </section>
+
+    <section id="pausePanel" class="pause-panel hidden">
+      <h1>行动暂停</h1>
+      <p>ESC 继续行动，E 推进剧情，M 查看手册。人物会按剧情自动行动。</p>
+    </section>
+
+    <section id="endingPanel" class="ending-panel hidden">
+      <div class="ending-card">
+        <div id="endingRank" class="ending-rank">S</div>
+        <h1 id="endingTitle">完美撤离</h1>
+        <p id="endingText"></p>
+        <div id="endingStats" class="ending-stats"></div>
+        <button id="restartBtn" type="button">重新行动</button>
+      </div>
+    </section>
+
+    <section id="quizPanel" class="quiz-panel hidden">
+      <div class="quiz-card">
+        <div class="quiz-header">
+          <span class="quiz-badge">马原测验</span>
+          <span id="quizProgress" class="quiz-progress">1/7</span>
+        </div>
+        <div id="quizQuestion" class="quiz-question"></div>
+        <div id="quizOptions" class="quiz-options"></div>
+        <div id="quizFeedback" class="quiz-feedback hidden"></div>
+        <button id="quizContinue" type="button" class="quiz-continue hidden">继续</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
